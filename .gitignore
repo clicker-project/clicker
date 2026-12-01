@@ -1,0 +1,27 @@
+# تجاهل مفاتيح API والملفات السرية
+config/api_keys.json
+config/api_keys.yml
+config/proxies.json
+.env
+
+# تجاهل مجلدات التخزين والنتائج المؤقتة
+storage/
+reports/
+*.log
+resume.cfg
+tools_audit_report.json
+waymore_raw.txt
+
+# تجاهل ملفات بايثون المترجمة والمجلدات الافتراضية
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+
+# تجاهل أدوات الطرف الثالث الضخمة (اختياري)
+tools/cloudfail/
+tools/js_tools/
