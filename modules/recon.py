@@ -273,19 +273,19 @@ class ReconEngine:
 
             if not self._should_skip("_check_common_ports", " Check Common Ports"):
                 self._wait_for_internet()
-                self._check_common_ports()
+                self._check_common_ports(self.target)
                 self._mark_phase_done("_check_common_ports")
                 self._save_state()
 
             if not self._should_skip("_is_cloudflare_ip", " Is Cloudflare Ip"):
                 self._wait_for_internet()
-                self._is_cloudflare_ip()
+                self._is_cloudflare_ip(self.target)
                 self._mark_phase_done("_is_cloudflare_ip")
                 self._save_state()
 
             if not self._should_skip("_is_known_cdn_ip", " Is Known Cdn Ip"):
                 self._wait_for_internet()
-                self._is_known_cdn_ip()
+                self._is_known_cdn_ip(self.target)
                 self._mark_phase_done("_is_known_cdn_ip")
                 self._save_state()
 
@@ -318,7 +318,8 @@ class ReconEngine:
 
 
 
-    def _run_cmd(self, cmd: str, output_file: str, phase_name: str) -> bool:
+    def _run_cmd(self, cmd=None, output_file=None, description=None):
+        if not cmd: return False
         self._wait_for_internet()
         self.state.update_phase(phase_name, "RUNNING")
         console.print(f"[bold blue]▶ {phase_name}[/bold blue]")
@@ -852,7 +853,8 @@ class ReconEngine:
         except ValueError:
             return False
 
-    def _probe_ip_http(self, ip: str, domain: str) -> dict:
+    def _probe_ip_http(self, ip=None, domain=None):
+        if not ip or not domain: return False
         result = {'success': False, 'text_snippet': ''}
         for scheme in ['https', 'http']:
             try:
@@ -867,7 +869,8 @@ class ReconEngine:
                 continue
         return result
 
-    def _probe_ip_ssl(self, ip: str, domain: str) -> dict:
+    def _probe_ip_ssl(self, ip=None, domain=None):
+        if not ip or not domain: return False
         result = {'has_cert': False, 'matches_domain': False}
         try:
             import ssl, socket

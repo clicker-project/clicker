@@ -1,10 +1,10 @@
-# تجاهل مفاتيح API والملفات السرية
+# حماية مفاتيح API والملفات السرية
 config/api_keys.json
 config/api_keys.yml
 config/proxies.json
 .env
 
-# تجاهل مجلدات التخزين والنتائج المؤقتة
+# استبعاد مجلدات التخزين والنتائج الضخمة
 storage/
 reports/
 *.log
@@ -12,16 +12,10 @@ resume.cfg
 tools_audit_report.json
 waymore_raw.txt
 
-# تجاهل ملفات بايثون المترجمة والمجلدات الافتراضية
+# استبعاد ملفات بايثون المترجمة والبيئات الافتراضية
 __pycache__/
 *.py[cod]
 *$py.class
-*.so
-.Python
 venv/
 env/
 .venv/
-
-# تجاهل أدوات الطرف الثالث الضخمة (اختياري)
-tools/cloudfail/
-tools/js_tools/
