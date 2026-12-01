@@ -1,5 +1,5 @@
 
-```markdown
+markdown
 # 🎯 Clicker
 
 **Advanced Automated Reconnaissance & Attack Surface Mapping Tool**
