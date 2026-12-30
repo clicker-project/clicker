@@ -1,21 +1,25 @@
-# حماية مفاتيح API والملفات السرية
-config/api_keys.json
-config/api_keys.yml
-config/proxies.json
-.env
-
-# استبعاد مجلدات التخزين والنتائج الضخمة
+# نتائج الفحص والمخرجات
 storage/
+curl_results/
 reports/
 *.log
-resume.cfg
-tools_audit_report.json
-waymore_raw.txt
 
-# استبعاد ملفات بايثون المترجمة والبيئات الافتراضية
+# القوائم والملفات المحملة
+wordlist/
+*.txt.bak
+
+# ملفات الإعدادات التي قد تحتوي على أسرار
+config.json
+.env
+*.key
+*.pem
+
+# ملفات النسخ الاحتياطي المؤقتة
+*.bak_*
+*~
+
+# ملفات أنظمة التشغيل
+.DS_Store
+Thumbs.db
 __pycache__/
-*.py[cod]
-*$py.class
-venv/
-env/
-.venv/
+*.pyc
